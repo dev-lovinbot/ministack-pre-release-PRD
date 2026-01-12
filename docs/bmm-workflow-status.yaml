@@ -1,0 +1,89 @@
+# Workflow Status Template
+
+# This tracks progress through BMM methodology Analysis, Planning, and Solutioning phases.
+# Implementation phase is tracked separately in sprint-status.yaml
+
+# STATUS DEFINITIONS:
+# ==================
+# Initial Status (before completion):
+#   - required: Must be completed to progress
+#   - optional: Can be completed but not required
+#   - recommended: Strongly suggested but not required
+#   - conditional: Required only if certain conditions met (e.g., if_has_ui)
+#
+# Completion Status:
+#   - {file-path}: File created/found (e.g., "docs/product-brief.md")
+#   - skipped: Optional/conditional workflow that was skipped
+
+generated: "2025-12-12T14:07:00"
+project: "ministack-pre-release"
+project_type: "bmad-method"
+selected_track: "method"
+field_type: "greenfield"
+workflow_path: ".bmad/bmm/workflows/workflow-status/paths/method-greenfield.yaml"
+workflow_status:
+  - workflow: product-brief
+    phase: Discovery (Optional)
+    status: docs/analysis/product-brief-ministack-pre-release-2025-12-12.md
+    agent: analyst
+    command: product-brief
+
+  - workflow: brainstorm-project
+    phase: Discovery (Optional)
+    status: skipped
+    agent: analyst
+    command: brainstorm-project
+
+  - workflow: research
+    phase: Discovery (Optional)
+    status: skipped
+    agent: analyst
+    command: research
+
+  - workflow: prd
+    phase: Planning
+    status: required
+    agent: pm
+    command: prd
+
+  - workflow: create-ux-design
+    phase: Planning
+    status: conditional
+    agent: ux-designer
+    command: create-ux-design
+
+  - workflow: create-architecture
+    phase: Solutioning
+    status: required
+    agent: architect
+    command: create-architecture
+
+  - workflow: create-epics-and-stories
+    phase: Solutioning
+    status: required
+    agent: pm
+    command: create-epics-and-stories
+
+  - workflow: test-design
+    phase: Solutioning
+    status: recommended
+    agent: tea
+    command: test-design
+
+  - workflow: validate-architecture
+    phase: Solutioning
+    status: optional
+    agent: architect
+    command: validate-architecture
+
+  - workflow: implementation-readiness
+    phase: Solutioning
+    status: required
+    agent: architect
+    command: implementation-readiness
+
+  - workflow: sprint-planning
+    phase: Implementation
+    status: required
+    agent: sm
+    command: sprint-planning
